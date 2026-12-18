@@ -10,14 +10,14 @@ Réponds en français, sans jargon technique.
 2. **Travailler sur une branche dédiée**, jamais directement sur `main` (elle est protégée). Une demande = une branche = une pull request.
 3. **Photos** : si des photos sont dans `a-integrer/`, lancer `npm run photos` (projets) ou `npm run photos -- photos` (photos de pages). Utiliser les chemins affichés par le script.
 4. **Modifier** uniquement ce qui est demandé (modifications ciblées, pas de reformatage de fichiers entiers).
-5. **Contrôler** : `npm run build` puis `npm run verifier`. Les deux doivent réussir. Corriger sinon.
+5. **Contrôler** : `npm run format`, puis `npm run check` (0 erreur), `npm run build` et `npm run verifier`. Tout doit réussir. Corriger sinon.
 6. **Ouvrir / mettre à jour la pull request** avec une description en français simple (modèle `.github/pull_request_template.md`) : ce qui a changé, et **quelles pages regarder dans l'aperçu**.
 7. **Retouches** : si la personne demande un ajustement, modifier la **même branche / même pull request** (ne pas en créer une nouvelle).
 8. Rappeler en fin de réponse : « Vérifiez le lien d'aperçu Netlify dans la pull request, puis cliquez sur Merge pour publier. »
 
 ## Règles à ne jamais enfreindre
 
-1. **Fichiers techniques** — ne pas modifier sans demande explicite de l'administrateur : `.github/`, `scripts/`, `public/contact.php`, `public/.htaccess`, `astro.config.mjs`, `package.json`, `package-lock.json`, `netlify.toml`, `src/content.config.ts`. La vérification automatique bloque sinon.
+1. **Fichiers techniques** — ne pas modifier sans demande explicite de l'administrateur : `.github/`, `scripts/`, `public/contact.php`, `public/.htaccess`, `astro.config.mjs`, `package.json`, `package-lock.json`, `netlify.toml`. La vérification automatique bloque sinon.
 2. **Aucun mot de passe, identifiant FTP/SMTP ou clé** dans un fichier. Ils sont uniquement dans les secrets GitHub.
 3. **Ne jamais proposer de modifier les DNS / MX** du domaine : les e-mails kSuite en dépendent.
 4. Site **en français uniquement** (fr-CH). Apostrophes typographiques ’, guillemets « », espace avant : ; ? !
@@ -30,48 +30,40 @@ Réponds en français, sans jargon technique.
 
 - Couleurs (variables CSS dans `src/styles/global.css`, bloc `:root`) :
   `--peach: #e79772` (accent), `--coal: #1e1e1e` (texte, fond foncé), `--cream: #f6f1e9` (fond), `--line` (filets).
-- Polices locales (`public/fonts/`) : Aptos (texte), AptosDisplay (titres), Cascadia (petits libellés en capitales).
+- Polices locales (`public/fonts/`) : Aptos (`aptos.ttf`, texte), Aptos gras (`aptos-bold.ttf`, titres), Cascadia Mono (`cascadia.ttf`, petits libellés en capitales).
 - Style : grands titres serrés finissant par un point (« Construire. »), surtitres en capitales (`class="eyebrow"`), liens soulignés avec flèche ↗ (`class="text-link"`), sections pêche `class="peach"`.
 - Réutiliser les classes CSS et composants existants avant d'en créer.
 - Tester le rendu mobile (≤ 600 px) pour toute modification de mise en page.
 
 ## Où se trouve quoi
 
-| Je veux modifier…                                       | Fichier                                                                                        |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Adresse, téléphone, e-mail, IDE, nom du responsable     | `src/data/entreprise.json`                                                                     |
-| Textes de l'accueil                                     | `src/pages/index.astro`                                                                        |
-| Textes d'une page métier                                | `src/pages/construction-bois.astro`, `etude-bois.astro`, `protection-incendie.astro`           |
-| Mise en page commune des pages métier                   | `src/components/PageMetier.astro`                                                              |
-| À propos / Contact / Mentions légales / Confidentialité | `src/pages/a-propos.astro`, `contact.astro`, `mentions-legales.astro`, `confidentialite.astro` |
-| Menu                                                    | `src/components/Header.astro`                                                                  |
-| Pied de page                                            | `src/components/Footer.astro`                                                                  |
-| Bloc « Parlons-en »                                     | `src/components/Cta.astro`                                                                     |
-| Fiche projet (affichage)                                | `src/components/ProjetCarte.astro`                                                             |
-| Couleurs, tailles, espacements                          | `src/styles/global.css`                                                                        |
-| Photos des pages                                        | `src/assets/photos/`                                                                           |
-| Projets                                                 | `src/content/projets/*.md` + photos dans `src/assets/projets/`                                 |
-| Photos à intégrer (boîte de dépôt)                      | `a-integrer/`                                                                                  |
+| Je veux modifier…                                      | Fichier                                                                                       |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Adresse, téléphone, e-mail, IDE, nom du responsable    | `src/data/entreprise.json`                                                                    |
+| Textes de l'accueil                                    | `src/pages/index.astro`                                                                       |
+| Textes d'une page métier                               | `src/pages/construction-bois.astro`, `etude-bois.astro`, `protection-incendie.astro`          |
+| Mise en page commune des pages métier                  | `src/components/PageMetier.astro`                                                             |
+| À propos (section de l'accueil, ancre `/#a-propos`)    | `src/pages/index.astro` (section `id="a-propos"`)                                             |
+| Contact / Mentions légales / Confidentialité / Projets | `src/pages/contact.astro`, `mentions-legales.astro`, `confidentialite.astro`, `projets.astro` |
+| Page « introuvable » (erreur 404)                      | `src/pages/404.astro`                                                                         |
+| Gabarit commun (`<head>`, titre de l'onglet, icônes)   | `src/layouts/Base.astro`                                                                      |
+| Menu                                                   | `src/components/Header.astro`                                                                 |
+| Pied de page                                           | `src/components/Footer.astro`                                                                 |
+| Bloc « Parlons-en »                                    | `src/components/Cta.astro`                                                                    |
+| Fiche projet (affichage)                               | `src/components/ProjetReference.astro` + `DiaporamaProjet.astro`                              |
+| Couleurs, tailles, espacements                         | `src/styles/global.css`                                                                       |
+| Photos des pages                                       | `src/assets/photos/`                                                                          |
+| Projets (références)                                   | `src/data/projets.ts` (voir `PROJETS.md`) + photos dans `src/assets/projets/`                 |
+| Photos à intégrer (boîte de dépôt)                     | `a-integrer/`                                                                                 |
 
 ## Ajouter un projet
 
+Le mode d'emploi complet est dans **`PROJETS.md`**. En résumé :
+
 1. Photos : déposées dans `a-integrer/` → `npm run photos` → elles arrivent dans `src/assets/projets/` (JPG redressé, max 2400 px).
-2. Créer `src/content/projets/<nom-court>.md` :
-   ```md
-   ---
-   titre: 'Chalet à Chexbres'
-   categorie: 'Construction bois' # exactement : Construction bois | Étude bois | Protection incendie
-   resume: 'Une à trois phrases sur le projet.'
-   image: '../../assets/projets/chalet-chexbres.jpg'
-   alt: 'Description de la photo pour les malvoyants'
-   ordre: 1 # 1 = affiché en premier
-   accueil: true # true = aussi sur la page d'accueil (2 conseillés)
-   meta: 'Chexbres / 2026 / Charpente' # petite ligne en bas (facultatif)
-   exemple: false
-   ---
-   ```
-3. Les projets d'exemple (`exemple-0X.md`, `exemple: true`) sont à supprimer, avec leurs photos, quand de vrais projets les remplacent.
-4. Renuméroter `ordre` si besoin. Un champ manquant ou une catégorie mal écrite fait échouer `npm run build` (c'est voulu).
+2. Dans `src/data/projets.ts` : importer chaque photo en tête du fichier, puis ajouter une entrée au tableau `projets` (`numero`, `nom`, `titreTravaux`, `lieu`, `domaines` parmi `CB` / `EB` / `PI`, `travaux`, `images` avec `src` et `alt`).
+3. Classer du plus récent au plus ancien : l'accueil affiche le premier projet complet, `/projets/` les affiche tous.
+4. Uniquement des données confirmées : une référence incomplète (sans numéro, lieu, domaine, description ou image avec texte alternatif) est masquée automatiquement.
 
 ## Commandes
 
@@ -111,10 +103,10 @@ Jamais de bibliothèque chargée depuis un lien externe (CDN). Ajouter une dépe
 
 ## Publication (automatique)
 
-- Pull request → GitHub vérifie (`build` + `verifier`) et Netlify publie un **aperçu** (lien dans la pull request).
-- Fusion (Merge) dans `main` → publication automatique du site.
+- Pull request → GitHub vérifie (`check`, mise en forme, PHP, `build` + `verifier`) et Netlify publie un **aperçu** (lien dans la pull request).
+- Fusion (Merge) dans `main` → publication automatique du site, puis contrôle automatique du site en ligne (accueil, formulaire, fichiers protégés).
 - Erreur après publication → bouton **Revert** sur la pull request fusionnée.
 
 ## Stack (pour info)
 
-Astro 7 (site statique, fichiers `.astro` = HTML + CSS + JavaScript standard ; JavaScript limité au menu mobile, aux filtres projets, aux animations et à l'envoi du formulaire ; composants React/Vue/Svelte possibles si besoin futur via `npx astro add`), formulaire PHP (`public/contact.php`, SMTP Infomaniak). Hébergement de test : Netlify ; hébergement final : Infomaniak (FTP via GitHub Actions, activé par la variable `FTP_SERVER_DIR`).
+Astro 7 (site statique, fichiers `.astro` = HTML + CSS + JavaScript standard ; JavaScript limité au menu mobile, aux diaporamas des projets, aux animations et à l'envoi du formulaire ; composants React/Vue/Svelte possibles si besoin futur via `npx astro add`), formulaire PHP (`public/contact.php`, SMTP Infomaniak). Hébergement de test : Netlify ; hébergement final : Infomaniak (FTP via GitHub Actions, activé par la variable `FTP_SERVER_DIR`).
