@@ -1,0 +1,40 @@
+---
+// Données structurées pour Google (fiche entreprise), affichées uniquement sur l'accueil.
+// Toutes les informations viennent de src/data/entreprise.json : les modifier là-bas, jamais ici.
+import { getImage } from 'astro:assets';
+import entreprise from '../data/entreprise.json';
+import logo from '../assets/logo.png';
+import photo from '../assets/photos/hero-accueil-actualise.jpg';
+
+const site = Astro.site ?? new URL('https://www.sanso-concept.ch');
+const url = new URL('/', site).href;
+const logoPng = await getImage({ src: logo, width: 420, format: 'png' });
+const photoJpg = await getImage({ src: photo, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 });
+
+const donnees = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${url}#entreprise`,
+  name: entreprise.nom,
+  legalName: entreprise.raisonSociale,
+  description: entreprise.descriptionSite,
+  url,
+  logo: new URL(logoPng.src, site).href,
+  image: new URL(photoJpg.src, site).href,
+  telephone: entreprise.telephone,
+  email: entreprise.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: entreprise.adresse,
+    postalCode: entreprise.npa,
+    addressLocality: entreprise.localite,
+    addressRegion: 'VD',
+    addressCountry: 'CH',
+  },
+  identifier: { '@type': 'PropertyValue', propertyID: 'IDE', value: entreprise.ide },
+  areaServed: 'Suisse romande',
+  knowsAbout: ['Construction bois', 'Étude bois', 'Protection incendie'],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(donnees)} />

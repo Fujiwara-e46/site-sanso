@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import DonneesStructurees from '../components/DonneesStructurees.astro';
 import ProjetReference from '../components/ProjetReference.astro';
 import { referencesPubliees } from '../data/projets';
 const [projetRecent] = referencesPubliees;
@@ -32,9 +33,10 @@ const metiers = [
 ---
 
 <Base
-  titre="Étudier. Construire."
-  description="Nous réalisons vos travaux de construction, de rénovation et de transformation en bois. Nous prenons également en charge vos études bois et vos mandats de protection incendie."
+  titre="Construction et étude bois à Puidoux (VD)"
+  description="Construction, rénovation et transformation en bois, études bois et protection incendie AEAI. SANSO CONCEPT, à Puidoux, intervient en Suisse romande."
 >
+  <DonneesStructurees slot="head" />
   <section class="home-hero">
     <div class="hero-top wrap">
       <p class="eyebrow hero-location">PUIDOUX / SUISSE ROMANDE</p>

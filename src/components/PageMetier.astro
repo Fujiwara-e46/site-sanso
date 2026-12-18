@@ -8,6 +8,8 @@ import Cta from './Cta.astro';
 
 interface Props {
   titre: string; // ex. « Construction bois »
+  titreGoogle?: string; // titre de l'onglet et de Google (par défaut : titre)
+  description?: string; // texte sous le titre dans Google, 120 à 155 caractères (par défaut : accroche)
   surtitre: string; // petite ligne en capitales au-dessus du grand titre
   accroche: string;
   numero: number;
@@ -24,7 +26,7 @@ const codes = ['CB', 'EB', 'PI'];
 const code = codes[p.numero - 1];
 ---
 
-<Base titre={p.titre} description={p.accroche}>
+<Base titre={p.titreGoogle ?? p.titre} description={p.description ?? p.accroche} image={p.photo} imageAlt={p.photoAlt}>
   <section class:list={['service-hero', p.texteEnBas && 'service-hero--lower-third']}>
     <div class="wrap service-hero-title">
       <p class="eyebrow">{p.surtitre}</p>
@@ -41,6 +43,7 @@ const code = codes[p.numero - 1];
         quality={p.typeVisuel === 'document' ? 85 : 70}
         sizes="100vw"
         loading="eager"
+        fetchpriority="high"
       />
     </div>
   </section>
