@@ -11,8 +11,13 @@ ErrorDocument 404 /404.html
   Require all denied
 </FilesMatch>
 
-# Forcer HTTPS
 RewriteEngine On
+
+# Adresse sans « www » → adresse principale avec « www » (une seule redirection, en HTTPS)
+RewriteCond %{HTTP_HOST} ^sanso-concept\.ch$ [NC]
+RewriteRule ^ https://www.sanso-concept.ch%{REQUEST_URI} [L,R=301]
+
+# Forcer HTTPS
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
