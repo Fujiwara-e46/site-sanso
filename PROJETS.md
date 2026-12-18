@@ -1,6 +1,6 @@
 # Ajouter une référence confirmée
 
-L’accueil et la page `/projets/` lisent uniquement **`src/data/projets.ts`**. Les anciens fichiers `src/content/projets/exemple-*.md` ne sont plus utilisés par cette page et ne sont jamais publiés comme références.
+L’accueil et la page `/projets/` lisent uniquement **`src/data/projets.ts`**. Il n’y a pas d’autre emplacement pour les projets (l’ancien dossier `src/content/projets/` a été supprimé).
 
 1. Placer les photographies ou documents réels dans `src/assets/projets/` (images optimisées, moins de 3 Mo chacune). Respecter les droits de publication et retirer les données confidentielles des documents.
 2. Importer chaque image en tête de `src/data/projets.ts`, puis ajouter une entrée à `projets`, en utilisant les données réelles ci-dessous. Aucun exemple de réalisation n’est prérempli.
