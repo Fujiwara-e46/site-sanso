@@ -44,6 +44,13 @@ jobs:
       - name: Contrôler le code (types, composants)
         run: npm run check
 
+      - name: Contrôler la mise en forme (Prettier)
+        run: npm run format:check
+
+      # Erreur de syntaxe dans le formulaire = formulaire hors service : détectée avant publication
+      - name: Vérifier le PHP
+        run: php -l public/contact.php
+
       - name: Construire le site
         run: npm run build
 
@@ -117,3 +124,34 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR }}
+
+      # Contrôle après publication : le site répond et les fichiers sensibles restent protégés
+      - name: Vérifier le site en ligne
+        env:
+          SITE: https://www.sanso-concept.ch
+        run: |
+          set -u
+          erreurs=0
+          ko() { echo "::error title=Site en ligne::$1"; erreurs=$((erreurs + 1)); }
+          code() { curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-all-errors --max-time 20 "$@" || true; }
+
+          # 1. La page d'accueil répond
+          curl -fsS --retry 3 --retry-all-errors --max-time 20 "$SITE/" | grep -q '<title' \
+            && echo "✓ Accueil" || ko "La page d'accueil ne répond pas correctement."
+
+          # 2. Formulaire : refuse l'affichage direct (GET → 405)
+          c=$(code "$SITE/contact.php")
+          [ "$c" = "405" ] && echo "✓ contact.php (GET) : 405" || ko "contact.php en GET répond $c (attendu 405)."
+
+          # 3. Formulaire : champ piège rempli → réponse « ok » sans envoi d'e-mail
+          r=$(curl -sS --retry 3 --retry-all-errors --max-time 20 -X POST --data 'website=x' "$SITE/contact.php" || true)
+          echo "$r" | grep -q '"ok":true' && echo "✓ contact.php (POST piège) : ok" \
+            || ko "contact.php en POST (champ piège) répond : ${r:0:200}"
+
+          # 4. Fichiers sensibles inaccessibles (403)
+          for f in /contact-config.php /.ftp-deploy-sync-state.json; do
+            c=$(code "$SITE$f")
+            [ "$c" = "403" ] && echo "✓ $f : 403" || ko "$f répond $c (attendu 403 : fichier à protéger)."
+          done
+
+          [ "$erreurs" -eq 0 ] || exit 1

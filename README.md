@@ -13,7 +13,8 @@ Circuit : demande à un agent IA → pull request → aperçu → corrections �
 - Photos : boîte de dépôt `a-integrer/` + `npm run photos`.
 - Protection de `main` : ruleset `protection-main` (pull request + contrôle `build` obligatoires, bypass administrateur).
 - Travail en local : voir la section « Travailler en local » d'`AGENTS.md` (VS Code / Cursor, `npm run dev`).
-- Qualité : `npm run check` (types, lancé en CI), `npm run format` (Prettier), Dependabot propose les mises à jour une fois par mois.
+- Qualité : `npm run check` (types), `npm run format:check` (Prettier) et `php -l` (formulaire) sont lancés en CI ; `npm run format` met en forme. Dependabot propose les mises à jour une fois par mois (étiquette « technique » posée automatiquement).
+- Après chaque publication, l'étape « Vérifier le site en ligne » contrôle l'accueil, le formulaire (GET → 405, champ piège → ok sans e-mail) et la protection de `contact-config.php` et `.ftp-deploy-sync-state.json` (403).
 - Animations au défilement : attribut `data-anim` (voir `AGENTS.md`).
 
 ### Hébergement définitif : Infomaniak (en ligne)

@@ -1,9 +1,10 @@
 # Mises à jour proposées automatiquement (une pull request groupée par mois).
-# Elles modifient des fichiers techniques : vérifier l'aperçu, ajouter l'étiquette « technique », puis fusionner.
+# Elles modifient des fichiers techniques : l'étiquette « technique » est posée automatiquement ; vérifier l'aperçu puis fusionner.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    labels: [dependencies, technique]
     schedule:
       interval: monthly
     ignore:
@@ -16,6 +17,7 @@ updates:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
+    labels: [dependencies, github_actions, technique]
     schedule:
       interval: monthly
     groups:
