@@ -6,6 +6,11 @@ ErrorDocument 404 /404.html
   Require all denied
 </FilesMatch>
 
+# Interdire les fichiers cachés (ex. .ftp-deploy-sync-state.json : liste et empreintes des fichiers publiés)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
 # Forcer HTTPS
 RewriteEngine On
 RewriteCond %{HTTPS} off

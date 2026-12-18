@@ -19,7 +19,8 @@ permissions:
 
 concurrency:
   group: deploy-${{ github.ref }}
-  cancel-in-progress: true
+  # Une publication en cours sur main n'est jamais interrompue (sinon site à moitié envoyé)
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Actions figées sur une version précise (empreinte SHA) : Dependabot les met à jour chaque mois
 jobs:

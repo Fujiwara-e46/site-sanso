@@ -36,6 +36,24 @@ if ($t === 0 || time() - $t < 3) {
     repondre(false, 'Merci de patienter quelques secondes avant d’envoyer.', 400);
 }
 
+// 3. Limite d'envois : 5 par heure et par adresse IP (contre l'inondation de la boîte mail)
+function limite_atteinte(int $max = 5, int $fenetre = 3600): bool {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'inconnue';
+    $fichier = sys_get_temp_dir() . '/sanso-contact-' . hash('sha256', $ip . __DIR__) . '.json';
+    $maintenant = time();
+    $envois = json_decode((string)@file_get_contents($fichier), true);
+    $envois = array_values(array_filter(is_array($envois) ? $envois : [], fn($x) => is_int($x) && $x > $maintenant - $fenetre));
+    if (count($envois) >= $max) {
+        return true;
+    }
+    $envois[] = $maintenant;
+    @file_put_contents($fichier, json_encode($envois), LOCK_EX);
+    return false;
+}
+if (limite_atteinte()) {
+    repondre(false, 'Trop d’envois depuis votre connexion. Réessayez plus tard ou écrivez-nous par e-mail.', 429);
+}
+
 // --- Lecture et contrôle des champs ---
 function champ(string $nom, int $max): string {
     $v = trim((string)($_POST[$nom] ?? ''));
